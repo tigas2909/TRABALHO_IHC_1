@@ -10,10 +10,10 @@ from reportlab.platypus import (
 )
 from reportlab.lib.styles import getSampleStyleSheet
 
+from ..config.config import RESUMO_PDF
 
-RAIZ = Path(__file__).resolve().parents[2]
 
-PASTA_PDF = RAIZ / "arquivos" / "resumo_pdf"
+PASTA_PDF = RESUMO_PDF
 
 
 def formatar_texto(texto: str) -> str:

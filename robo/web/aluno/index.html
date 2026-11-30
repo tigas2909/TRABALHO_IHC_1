@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IHC - Área do Aluno</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js?v=fix3" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Área do Aluno</h1>
+        <span id="conexao">Desconectado</span>
+    </header>
+
+    <main>
+
+        <section class="card">
+
+            <h2 id="materia">Aguardando aula</h2>
+
+            <p id="professor">Professor: não informado</p>
+            <p id="modo">Nenhuma aula iniciada</p>
+
+        </section>
+
+        <section class="card">
+
+            <div class="titulo">
+                <h2>Legendas em tempo real</h2>
+
+                <div class="acoes">
+                    <button id="diminuir">A-</button>
+                    <button id="aumentar">A+</button>
+                    <button id="contraste">Alto contraste</button>
+                    <button id="rolagem">Rolagem automática</button>
+                </div>
+            </div>
+
+            <div id="legendas" role="log" aria-live="polite">
+                Aguardando início da transcrição...
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Resumo da aula</h2>
+
+            <p id="resumo">
+                O resumo será disponibilizado após a finalização da aula.
+            </p>
+
+            <a id="pdf" hidden>Baixar PDF</a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Sistema de acessibilidade educacional
+    </footer>
+
+</body>
+</html>

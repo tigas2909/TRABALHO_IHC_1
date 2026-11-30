@@ -1,24 +1,26 @@
-import os
 import smtplib
 from email.message import EmailMessage
 from pathlib import Path
-from dotenv import load_dotenv
 
-raiz_projeto = Path(__file__).resolve().parents[2]
-load_dotenv(raiz_projeto / ".env")
+from ..config.config import (
+    RESUMO_PDF,
+    RESUMO,
+    TRANSCRICOES,
+    EMAILS_ENVIAR,
+    REMETENTE,
+    SENHA
+)
 
-pasta_arquivos = raiz_projeto / "arquivos"
-
-caminho_resumo_pdf = pasta_arquivos / "resumo_pdf"
-caminho_resumo = pasta_arquivos / "resumo"
-caminho_transcricoes = pasta_arquivos / "transcricoes"
-caminho_emails = pasta_arquivos / "emails" / "emails.txt"
+caminho_resumo_pdf = RESUMO_PDF
+caminho_resumo = RESUMO
+caminho_transcricoes = TRANSCRICOES
+caminho_emails = EMAILS_ENVIAR
 
 
 def enviar_email(destinatario, arquivo, tipo_arquivo, assunto):
     try:
-        remetente = os.getenv("REMETENTE")
-        senha = os.getenv("SENHA")
+        remetente = REMETENTE
+        senha = SENHA
 
         if not remetente or not senha:
             print("[ERRO] Credenciais de e-mail não configuradas.")

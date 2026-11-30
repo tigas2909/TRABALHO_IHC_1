@@ -1,16 +1,12 @@
 from pathlib import Path
+from ..config.config import RESUMO
 
-PASTA_RESUMOS = (
-    Path(__file__).resolve().parents[2]
-    / "arquivos"
-    / "resumo"
-)
 
 def salvar_resumo(nome_arquivo: str, resumo: str):
     nome = Path(nome_arquivo).stem
-    caminho = PASTA_RESUMOS / f"{nome}.txt"
+    caminho = RESUMO / f"{nome}.txt"
 
-    PASTA_RESUMOS.mkdir(parents=True, exist_ok=True)
+    RESUMO.mkdir(parents=True, exist_ok=True)
 
     caminho.write_text(resumo, encoding="utf-8")
 

@@ -1,0 +1,143 @@
+:root {
+    --fundo: #f1f5f9;
+    --card: #ffffff;
+    --texto: #1e293b;
+    --principal: #2563eb;
+    --borda: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+}
+
+header {
+    background: #0f172a;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    background: var(--principal);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    filter: brightness(0.9);
+}
+
+button:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}
+
+#legendas {
+    min-height: 300px;
+    max-height: 500px;
+    overflow-y: auto;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 24px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#pdf {
+    background: var(--principal);
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+}
+
+#pdf:not([hidden]) {
+    display: inline-block;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+}
+
+body.alto-contraste {
+    --fundo: #000000;
+    --card: #111111;
+    --texto: #ffffff;
+    --borda: #ffffff;
+    --principal: #ffff00;
+}
+
+body.alto-contraste button,
+body.alto-contraste #pdf {
+    color: black;
+}
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 0 10px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .acoes {
+        width: 100%;
+    }
+
+    .acoes button {
+        flex: 1;
+    }
+
+}

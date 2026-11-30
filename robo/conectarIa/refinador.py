@@ -1,36 +1,35 @@
-import os
 from google import genai
-from dotenv import load_dotenv
+from google.genai import types
 
-load_dotenv()
+from ..config.config import (
+    GEMINI_API_KEY,
+    GEMINI_MODEL,
+    CORRETOR_IA
+)
 
 
-def corrigir_texto(texto: str) -> str:
-    chave = os.getenv("GEMINI_API_KEY")
+def corrigir_legenda(legenda: str) -> str:
 
-    if not chave:
+    if not GEMINI_API_KEY:
         raise ValueError("Chave do Gemini não encontrada.")
 
-    with genai.Client(api_key=chave) as cliente:
+    if not legenda.strip():
+        return ""
+
+    contexto = CORRETOR_IA.read_text(encoding="utf-8")
+
+    with genai.Client(api_key=GEMINI_API_KEY) as cliente:
+
         resposta = cliente.models.generate_content(
-            model="gemini-2.5-flash-lite",
-            contents=f"""
-Corrija a transcrição abaixo.
-
-Regras:
-- Corrija erros ortográficos.
-- Adicione pontuação.
-- Preserve termos técnicos.
-- Não resuma.
-- Não acrescente informações.
-- Retorne somente o texto corrigido.
-
-Transcrição:
-{texto}
-"""
+            model=GEMINI_MODEL,
+            contents=legenda,
+            config=types.GenerateContentConfig(
+                system_instruction=contexto,
+                temperature=0.1
+            )
         )
 
     if not resposta.text:
-        raise ValueError("O Gemini não retornou texto.")
+        return legenda
 
     return resposta.text.strip()

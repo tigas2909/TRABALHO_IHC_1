@@ -27,4 +27,6 @@ requests
 httpx
 
 #gerar pdf
+
+
 reportlab
