@@ -1,608 +1,388 @@
+<div align="center">
+
 # 🎓 Sistema de Legendagem e Resumo de Aulas
 
-> Projeto acadêmico de **Interação Humano-Computador (IHC)** voltado à acessibilidade educacional, à transcrição de aulas e à produção automática de materiais de apoio com inteligência artificial.
+**Acessibilidade educacional com reconhecimento de voz, legendas em tempo real e inteligência artificial.**
 
-**Status:** 🚧 Em desenvolvimento
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![Vosk](https://img.shields.io/badge/Vosk-Speech%20Recognition-555555)
+![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=google&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-Tunnel-F38020?logo=cloudflare&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow)
 
-O fluxo de transcrição estruturada, geração de resumos com inteligência artificial e produção de PDFs já foi implementado e testado. A integração das legendas em tempo real com a interface web permanece em desenvolvimento.
+Projeto acadêmico de Interação Humano-Computador (IHC) — IFPR
 
----
+</div>
 
-## 📖 Sobre o projeto
+## Sumário
 
-O **Sistema de Legendagem e Resumo de Aulas** é uma solução de acessibilidade desenvolvida para facilitar o acompanhamento das explicações em ambientes educacionais.
+- [Sobre o projeto](#sobre-o-projeto)
+- [Funcionalidades e status](#funcionalidades-e-status)
+- [Arquitetura](#arquitetura)
+- [Funcionamento](#funcionamento)
+- [Tecnologias](#tecnologias)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Instalação e execução](#instalação-e-execução)
+- [API e comunicação web](#api-e-comunicação-web)
+- [Gerenciamento de destinatários](#gerenciamento-de-destinatários)
+- [Testes](#testes)
+- [Armazenamento e privacidade](#armazenamento-e-privacidade)
+- [Roadmap](#roadmap)
+- [Contexto acadêmico e autores](#contexto-acadêmico-e-autores)
 
-O projeto busca atender especialmente estudantes com deficiência auditiva ou que necessitam de recursos visuais e materiais escritos para acompanhar e revisar os conteúdos apresentados durante as aulas.
+## Sobre o projeto
 
-A solução combina:
+O sistema busca ampliar a acessibilidade em ambientes educacionais, especialmente para estudantes com deficiência auditiva ou que necessitam de recursos visuais e materiais escritos para acompanhar e revisar aulas.
 
-- Reconhecimento de fala em português brasileiro.
-- Identificação de comandos e gerenciamento dos modos da aula.
-- Registro estruturado das transcrições.
-- Processamento de informações com inteligência artificial.
-- Geração automática de resumos.
-- Criação de documentos TXT e PDF.
-- Distribuição de materiais por e-mail.
-- Armazenamento local dos documentos.
+A proposta combina transcrição de fala, legendas exibidas pelo navegador, organização de conteúdos com IA e distribuição automática de materiais por e-mail. O processamento de voz é realizado localmente; a geração de resumos utiliza o Google Gemini. Uma TV Box com Debian é o dispositivo de execução previsto, enquanto o cadastro dos destinatários utiliza um servidor PHP/MySQL separado.
 
-A proposta também contempla uma interface web que permitirá acompanhar as legendas em tempo real utilizando **FastAPI e WebSocket**.
+O objetivo é oferecer uma ferramenta complementar de acessibilidade, não substituir universalmente outros recursos de apoio. Os resumos devem preservar as orientações do professor e auxiliar o início das atividades sem fornecer respostas prontas.
 
----
-
-## 🎯 Objetivos
-
-### Objetivo principal
-
-Desenvolver uma ferramenta que amplie a acessibilidade no ambiente educacional por meio de legendas em tempo real e materiais de apoio gerados automaticamente.
-
-### Objetivos específicos
-
-- Disponibilizar legendas para acompanhamento das aulas.
-- Registrar transcrições estruturadas.
-- Identificar momentos importantes das explicações.
-- Distinguir conteúdos gerais, destaques, trabalhos e atividades.
-- Utilizar inteligência artificial para organizar os conteúdos.
-- Gerar resumos sem fornecer respostas prontas às atividades.
-- Produzir documentos TXT e PDF.
-- Distribuir materiais por e-mail.
-- Preservar os arquivos mesmo diante de falhas no processamento ou envio.
-- Permitir a recuperação dos documentos armazenados.
-
----
-
-## 🚀 Funcionalidades
+## Funcionalidades e status
 
 | Funcionalidade | Situação |
 |---|---|
-| Identificação de comandos | ✅ Implementado e testado por texto |
-| Gerenciamento dos modos da aula | ✅ Implementado |
-| Registro de aulas em JSON | ✅ Implementado e testado |
-| Integração com Google Gemini | ✅ Implementado e testado |
-| Geração automática de resumos | ✅ Implementado e testado |
-| Salvamento de resumos em TXT | ✅ Implementado |
-| Geração de PDF com ReportLab | ✅ Implementado e testado |
-| Formatação de títulos, listas e negritos | ✅ Implementado |
-| Armazenamento local | ✅ Implementado |
-| Funções de envio por e-mail | ✅ Implementadas |
-| Integração automática do envio | 🟡 Em validação |
-| Reconhecimento contínuo de voz com Vosk | 🚧 Em desenvolvimento |
-| Revisão periódica das legendas com IA | 🚧 Planejado |
-| Legendas em tempo real pela web | 🚧 Em desenvolvimento |
-| Reenvio automático de documentos pendentes | 📋 Planejado |
+| Comandos textuais e modos de aula | ✅ Implementados; comandos textuais testados |
+| Captura de áudio pelo navegador | ✅ Testada na rede local |
+| Reconhecimento contínuo com Vosk | ✅ Implementado; testes locais realizados |
+| Legendas parciais e definitivas | 🟡 Implementadas; validação de fluidez em andamento |
+| WebSocket e interface do professor | ✅ Implementados |
+| Interface do aluno | 🟡 Em desenvolvimento/validação |
+| Modelos em português, inglês e espanhol | 🟡 Configuráveis; desempenho multilíngue a validar |
+| Transcrição estruturada em JSON | ✅ Implementada e testada |
+| Resumo com Gemini e documentos TXT/PDF | ✅ Implementados e testados |
+| CRUD PHP/MySQL de destinatários | ✅ Implementado e hospedado |
+| Consulta à API externa e envio SMTP com PDF | ✅ Teste de integração realizado com sucesso |
+| Script de inicialização para Debian/TV Box | 🟡 Criado; execução em hardware final pendente |
+| Cloudflare Tunnel | 🟡 Túnel registrado; acesso ao FastAPI ainda a validar |
+| Correção periódica de legendas com IA | 📋 Integração assíncrona planejada |
+| Autenticação e proteção dos acessos externos | 📋 Pendente de validação/implementação completa |
 
-> **Observação:** o projeto ainda não está concluído. Os testes realizados validaram principalmente o processamento de transcrições estruturadas e a geração automática de documentos.
+> Status de desenvolvimento: 2 de dezembro de 2026. Os testes de componentes e da integração de e-mail não equivalem à validação completa da solução na TV Box.
 
----
+## Arquitetura
 
-## ⚙️ Funcionamento do sistema
+```mermaid
+flowchart TD
+    P[Professor - navegador] -->|Áudio PCM e comandos| W[FastAPI]
+    W --> V[Vosk]
+    V -->|Parcial e definitivo| W
+    W -->|WebSocket| P
+    W -->|WebSocket| A[Aluno - navegador]
+    W --> J[(Transcrição JSON local)]
+    J -->|Finalização da aula| G[Google Gemini]
+    G --> D[Resumo TXT e PDF]
+    W -->|Consulta HTTPS| E[API PHP - HOKAS]
+    E --> M[(MySQL - destinatários)]
+    C[Painel administrativo PHP] --> M
+    D --> S[SMTP]
+    E --> S
+    S --> R[Destinatários ativos]
+```
 
-O sistema foi dividido em módulos independentes, facilitando o desenvolvimento, os testes e a manutenção.
+O FastAPI, o reconhecimento e os arquivos das aulas permanecem no dispositivo de processamento. O servidor remoto mantém os destinatários, independentemente da TV Box estar ligada. A conexão do navegador pode ser local ou, após validação, realizada por Cloudflare Tunnel com HTTPS/WSS.
 
-### 1. Inicialização
+## Funcionamento
 
-O sistema aguarda um comando para iniciar a aula.
+### 1. Início e controle da aula
 
-Durante os testes atuais, os comandos podem ser digitados, permitindo verificar a lógica sem depender do reconhecimento de voz.
-
-### 2. Início da aula
-
-Ao reconhecer o comando `iniciar aula`, o sistema:
-
-1. Inicia uma nova sessão.
-2. Registra as informações da disciplina e do professor.
-3. Cria uma estrutura para armazenar a transcrição.
-4. Ativa o modo de aula.
-5. Permite o registro das informações recebidas.
-
-### 3. Gerenciamento dos modos
-
-O sistema diferencia as informações registradas durante a aula.
+O professor informa seu nome e a disciplina, inicia a sessão e autoriza o microfone. Também é possível registrar legendas manualmente e controlar os modos da aula.
 
 | Modo | Finalidade |
 |---|---|
-| Aula | Registrar as explicações e o conteúdo geral |
-| Destaque | Identificar informações que merecem maior importância no resumo |
-| Trabalho | Registrar requisitos e orientações de trabalhos |
-| Tarefa/atividade | Registrar os enunciados e as instruções das atividades |
+| Aula | Explicações e conteúdo geral |
+| Destaque | Informações importantes para revisão |
+| Trabalho | Requisitos e orientações de trabalhos |
+| Tarefa | Enunciados e instruções de atividades |
 
-Essa separação permite que a inteligência artificial compreenda melhor a importância e a finalidade de cada informação.
+A interface textual original utiliza comandos como `iniciar aula`, `finalizar aula`, `iniciar tarefa`, `finalizar tarefa`, `iniciar trabalho`, `finalizar trabalho`, `iniciar destaque` e `finalizar destaque`.
 
-### 4. Transcrição
+### 2. Captura e reconhecimento
 
-As informações recebidas são armazenadas em arquivos JSON.
+O JavaScript captura o microfone, converte as amostras para PCM mono de 16 bits a 16 kHz e envia os blocos à API. A configuração de teste utiliza blocos de 250 ms (4.000 amostras, aproximadamente 8 KB). A fila de envio mantém a ordem dos blocos.
 
-O sistema utiliza uma estrutura organizada para registrar o conteúdo das aulas, permitindo seu processamento posterior.
+O Vosk mantém um reconhecedor ativo durante a sessão:
 
-A integração completa com o reconhecimento contínuo de áudio está em desenvolvimento.
+- `PartialResult()` fornece hipóteses temporárias, exibidas sem concatenar textos repetidos.
+- `Result()` fornece segmentos definitivos quando o reconhecedor identifica um encerramento.
+- `FinalResult()` recupera o conteúdo pendente na finalização.
 
-### 5. Processamento com inteligência artificial
+O objetivo é exibir as hipóteses por WebSocket sem esperar o processamento da IA. A revisão assíncrona em janelas de aproximadamente 15 segundos é uma melhoria planejada, não um requisito já validado.
 
-Ao finalizar a aula, a transcrição é enviada ao **Google Gemini**.
+### 3. Resumo e documentos
 
-O modelo recebe instruções específicas para:
+Na finalização, a transcrição é processada pelo Gemini. As instruções do sistema orientam a organização da visão geral, destaques, trabalhos e tarefas, preservando os requisitos e evitando informações inventadas ou respostas prontas. O resultado é salvo em TXT e formatado em PDF com ReportLab.
 
-- Produzir uma visão geral da aula.
-- Destacar as informações mais importantes.
-- Organizar os trabalhos.
-- Organizar as atividades.
-- Preservar os requisitos apresentados pelo professor.
-- Oferecer orientações de como começar as atividades.
-- Evitar fornecer respostas prontas.
-- Não inventar informações que não estejam presentes na transcrição.
+### 4. Distribuição dos materiais
 
-As instruções utilizadas ficam armazenadas em:
+O Python consulta por HTTPS a API externa, que retorna somente os endereços ativos do MySQL. A função de envio também aceita um destinatário individual. Os anexos são encaminhados por SMTP; o teste de integração com PDF e destinatários remotos já foi realizado.
 
-`arquivos/contexto_para_Ia/resumo_ordem.txt`
+## Tecnologias
 
-### 6. Geração de documentos
-
-Após receber o resumo, o sistema produz automaticamente dois arquivos:
-
-**TXT:** contém o resumo textual gerado pela inteligência artificial.
-
-**PDF:** apresenta o conteúdo organizado em um documento com títulos, listas e formatação de texto.
-
-A geração dos PDFs utiliza a biblioteca **ReportLab**.
-
-### 7. Envio por e-mail
-
-O módulo de envio utiliza SMTP para encaminhar os documentos.
-
-O sistema permite:
-
-- Enviar um documento para um destinatário específico.
-- Enviar documentos para os destinatários cadastrados.
-- Anexar arquivos PDF, TXT ou JSON.
-- Identificar falhas durante o envio.
-
-As funções de envio já foram implementadas. A validação completa da integração automática está entre as próximas etapas.
-
----
-
-## 🔄 Fluxo do sistema
-
-```text
-          RECONHECIMENTO DE FALA
-             (em integração)
-                     |
-                     v
-          IDENTIFICAÇÃO DE COMANDOS
-                     |
-                     v
-             INÍCIO DA AULA
-                     |
-                     v
-          GERENCIAMENTO DOS MODOS
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-        AULA      DESTAQUE   ATIVIDADE
-                     |
-                     v
-              TRANSCRIÇÃO
-                     |
-                     v
-                 JSON
-                     |
-                     v
-             FINALIZAR AULA
-                     |
-                     v
-              GOOGLE GEMINI
-                     |
-                     v
-                 RESUMO
-                     |
-              +------+------+
-              |             |
-              v             v
-             TXT           PDF
-                            |
-                            v
-                     ENVIO POR E-MAIL
-                       (em validação)
-```
-
----
-
-## 🛠️ Tecnologias utilizadas
-
-| Tecnologia | Finalidade |
+| Camada | Tecnologias |
 |---|---|
-| Python | Desenvolvimento da lógica do sistema |
-| Vosk | Reconhecimento de fala |
-| Google Gemini | Geração de resumos com IA |
-| google-genai | Integração com a API do Gemini |
-| ReportLab | Geração de PDFs |
-| FastAPI | Desenvolvimento da API |
-| Uvicorn | Execução do servidor |
-| WebSocket | Comunicação em tempo real |
-| HTML | Estrutura da interface |
-| CSS | Estilização da interface |
-| JavaScript | Interatividade e atualização das legendas |
-| JSON | Armazenamento estruturado das transcrições |
-| SMTP / smtplib | Envio de documentos por e-mail |
-| python-dotenv | Carregamento de variáveis de ambiente |
+| Processamento | Python, Vosk, NumPy, sounddevice (captura local opcional) |
+| API e servidor | FastAPI, Uvicorn, WebSocket |
+| Interface web | HTML, CSS, JavaScript, Web Audio API |
+| Inteligência artificial | Google Gemini, google-genai |
+| Documentos | ReportLab, JSON, TXT |
+| Integração de e-mail | requests, SMTP/smtplib |
+| Cadastro remoto | PHP, PDO, MySQL, HOKAS |
+| Infraestrutura | Debian/Linux, TV Box, Cloudflare Tunnel, Bash |
+| Configuração | python-dotenv, variáveis de ambiente |
 
----
+## Estrutura do projeto
 
-## 📂 Estrutura do projeto
-
-A organização separa os componentes responsáveis pelos comandos, processamento, integração com inteligência artificial e geração de documentos.
+Principais módulos do sistema Python (estrutura resumida):
 
 ```text
-trabalho_IHC/
-│
+TRABALHO_IHC_1/
 ├── arquivos/
 │   ├── contexto_para_Ia/
-│   │   └── resumo_ordem.txt
-│   │
-│   ├── dicionario/
-│   │
-│   ├── emails/
-│   │   └── emails.txt
-│   │
-│   ├── informacoes/
-│   │
+│   │   ├── corretor.txt
+│   │   └── resumo.txt
+│   ├── transcricoes/
 │   ├── resumo/
-│   │
-│   ├── resumo_pdf/
-│   │
-│   └── transcricoes/
-│
+│   └── resumo_pdf/
 ├── robo/
 │   ├── base.py
-│   │
 │   ├── comandos/
-│   │
+│   ├── config/
+│   │   ├── config.py
+│   │   └── configAudio.py
 │   ├── conectarIa/
-│   │   ├── refinador.py
-│   │   └── resumidor.py
-│   │
-│   └── funcoes/
-│       ├── email.py
-│       ├── pdf.py
-│       ├── salvarAula.py
-│       └── salvar_resumo.py
-│
+│   ├── funcoes/
+│   │   ├── email.py
+│   │   ├── legenda.py
+│   │   ├── pdf.py
+│   │   ├── salvarAula.py
+│   │   └── salvar_resumo.py
+│   ├── processamento/
+│   ├── reconhecimento/
+│   │   └── vosk.py
+│   ├── security/
+│   └── web/
+│       ├── professor/
+│       ├── aluno/
+│       ├── rotas.py
+│       ├── servidor.py
+│       └── websocket.py
+├── iniciar.sh
+├── teste.py
 ├── install.txt
-├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
-**Observação:** essa estrutura apresenta os principais módulos e poderá ser modificada durante o desenvolvimento.
+O CRUD PHP é um projeto separado; não é necessário instalá-lo na TV Box. Os modelos Vosk devem ser colocados no diretório indicado por `MODELOS_VOSK` em `robo/config/configAudio.py`.
 
-Os diretórios que armazenam e-mails, transcrições e documentos gerados devem permanecer fora do versionamento público.
-
----
-
-## 📦 Instalação
+## Instalação e execução
 
 ### Pré-requisitos
 
-- Python instalado.
-- Pip.
-- Microfone para os testes de reconhecimento de áudio.
-- Acesso à internet para utilização da API do Gemini e envio de e-mails.
+- Git, Python 3 e acesso à internet.
+- Linux/Debian para o script automatizado; `sudo` ou permissões administrativas para instalar pacotes.
+- Modelo Vosk compatível com o idioma e memória disponível.
+- Credenciais Gemini e SMTP válidas, configuradas privadamente.
+- API de destinatários disponível para envio coletivo.
+- Microfone e navegador com permissão de captura para testes web.
 
-### 1. Clonar o repositório
+### Clonar
 
 ```bash
 git clone https://github.com/tigas2909/TRABALHO_IHC_1.git
-```
-
-### 2. Acessar o diretório
-
-```bash
 cd TRABALHO_IHC_1
 ```
 
-### 3. Criar um ambiente virtual
+### Configurar credenciais
 
-```bash
-python -m venv .venv
-```
-
-### 4. Ativar o ambiente virtual
-
-**Linux:**
-
-```bash
-source .venv/bin/activate
-```
-
-**Windows (PowerShell):**
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-### 5. Instalar as dependências
-
-```bash
-python -m pip install -r install.txt
-```
-
-### 6. Configurar as variáveis de ambiente
-
-Crie um arquivo `.env` na raiz do projeto.
-
-Exemplo:
+Use o arquivo de configuração de exemplo do projeto, quando disponível, e configure as variáveis no ambiente ou no local esperado pelo carregador de configuração. Exemplo sem credenciais reais:
 
 ```dotenv
-GEMINI_API_KEY=sua_chave_aqui
-GEMINI_MODEL=nome_de_um_modelo_disponivel_na_sua_conta
-
-REMETENTE=seu_email@gmail.com
-SENHA=sua_senha_de_app
+GEMINI_API_KEY=sua_chave
+GEMINI_MODEL=nome_do_modelo_disponivel
+REMETENTE=seu_email@example.com
+SENHA=sua_senha_de_aplicativo
 ```
 
-O modelo Gemini configurado deve estar disponível para a chave utilizada.
+Em `robo/config/config.py`, configure `URL_API_EMAILS` com a URL do endpoint PHP protegido. Não publique chaves, senhas ou tokens. Confira os nomes e caminhos esperados pela sua versão do código.
 
-Para o Gmail, utilize um método de autenticação compatível, como uma senha de aplicativo quando disponível.
+### Inicialização automatizada — Debian/TV Box
 
-**Nunca publique suas credenciais no GitHub.**
+```bash
+chmod +x iniciar.sh
+./iniciar.sh --tunnel
+```
 
----
+O script instala dependências necessárias, cria `.venv-tvbox`, verifica o modelo escolhido, baixa um modelo pequeno compatível se estiver ausente, inicia o FastAPI, verifica `/api/status` e inicia o túnel quando solicitado. Modelos grandes devem ser disponibilizados previamente. A execução no hardware ARM ainda precisa ser validada.
 
-## 🎙️ Comandos do sistema
+Para rodar apenas na rede local:
 
-Os comandos permitem controlar o funcionamento da aula.
+```bash
+./iniciar.sh --local
+```
 
-| Comando | Finalidade |
+O modo local utiliza HTTP; navegadores podem bloquear o microfone em endereços HTTP remotos. Use `Ctrl+C` para encerrar. Para reinstalar dependências: `ATUALIZAR_DEPS=1 ./iniciar.sh --tunnel`.
+
+### Execução manual
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r install.txt
+python -m uvicorn robo.web.servidor:app --host 127.0.0.1 --port 8000
+```
+
+No Windows (PowerShell), a ativação é `.venv\Scripts\Activate.ps1`. O script Bash é destinado ao Debian/Linux. Evite instalar dependências de GPU do ambiente desktop em uma TV Box sem suporte.
+
+Em outro terminal, com `cloudflared` instalado, para testar acesso externo:
+
+```bash
+cloudflared tunnel --url http://127.0.0.1:8000
+```
+
+Use o endereço HTTPS fornecido no terminal e mantenha ambos os processos ativos. O endereço de um Quick Tunnel é temporário. Não exponha dados reais ou controles de aula sem autenticação.
+
+### Modelos Vosk
+
+Escolha o idioma em `IDIOMA_PADRAO` e os caminhos em `MODELOS_VOSK`, no `configAudio.py`.
+
+| Idioma | Modelo leve de referência |
 |---|---|
-| `iniciar aula` | Iniciar o registro da aula |
-| `finalizar aula` | Encerrar a aula e iniciar a geração do resumo |
-| `iniciar tarefa` | Iniciar o registro de uma tarefa |
-| `finalizar tarefa` | Encerrar o registro da tarefa |
-| `iniciar trabalho` | Iniciar o registro de um trabalho |
-| `finalizar trabalho` | Encerrar o registro do trabalho |
-| `iniciar destaque` | Iniciar o registro de uma informação importante |
-| `finalizar destaque` | Encerrar o destaque |
+| Português | `vosk-model-small-pt-0.3` |
+| Inglês | `vosk-model-small-en-us-0.15` |
+| Espanhol | `vosk-model-small-es-0.42` |
 
-Durante o desenvolvimento, a entrada textual é utilizada para validar a interpretação desses comandos.
+[Catálogo oficial de modelos Vosk](https://alphacephei.com/vosk/models). Modelos maiores podem melhorar o reconhecimento em determinados cenários, mas exigem mais recursos. Reinicie o servidor após mudar o modelo; a seleção de idioma não implica detecção automática da língua.
 
-Posteriormente, a mesma lógica poderá ser integrada ao reconhecimento de voz.
+## API e comunicação web
 
----
+| Método | Caminho | Finalidade |
+|---|---|---|
+| GET | `/api/status` | Verificar disponibilidade |
+| GET | `/api/aula/status` | Consultar estado da aula |
+| POST | `/api/aula/iniciar` | Criar sessão |
+| POST | `/api/aula/audio` | Receber áudio PCM binário |
+| POST | `/api/aula/legenda` | Registrar legenda manual |
+| POST | `/api/aula/modo` | Alterar modo |
+| POST | `/api/aula/finalizar` | Encerrar sessão |
+| WebSocket | `/ws` | Distribuir estado e legendas |
 
-## 🧪 Testes
+Interfaces: `/professor/` e `/aluno/`. O frontend utiliza caminhos relativos e escolhe `ws` ou `wss` conforme o protocolo da página.
 
-O projeto está sendo desenvolvido de forma modular.
+Exemplo de evento parcial:
 
-Isso permite testar os componentes individualmente antes da integração completa.
+```json
+{"tipo":"parcial","texto":"Hoje vamos estudar"}
+```
 
-### Testar a entrada textual
+## Gerenciamento de destinatários
 
-Execute:
+O serviço PHP/MySQL hospedado no HOKAS oferece cadastro, listagem, edição, ativação, desativação e exclusão de e-mails. Utiliza uma camada `EmailRepository` com PDO e prepared statements, uma camada `EmailController` e páginas administrativas em `view/`.
+
+```sql
+CREATE TABLE emails (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
+);
+```
+
+A API de leitura retorna uma lista JSON de endereços ativos, por exemplo:
+
+```json
+["aluno@example.com"]
+```
+
+A URL real deve ser configurada privadamente; não é divulgada nesta documentação. A disponibilidade da API depende de o servidor HOKAS estar em execução. Autenticação da API e do painel e proteção CSRF são requisitos antes de uso com destinatários reais.
+
+## Testes
+
+Teste de disponibilidade local:
+
+```bash
+curl -f http://127.0.0.1:8000/api/status
+```
+
+Teste textual (interface original):
 
 ```bash
 python -m robo.base
 ```
 
-A interface permite verificar o funcionamento dos comandos e dos modos da aula.
-
-### Testar o fluxo completo
-
-Quando o arquivo de teste automatizado estiver disponível na versão local:
+Teste de integração de destinatários, PDF e SMTP (versão atual de desenvolvimento):
 
 ```bash
-python -m teste_automatico
+python -m teste
 ```
 
-Esse teste permite simular:
+Use exclusivamente destinatários de teste e confirme o envio quando solicitado. O teste de integração foi executado com sucesso pelo desenvolvedor; ele não valida sozinho o reconhecimento de fala, a interface do aluno nem o túnel.
 
-1. Início de uma aula.
-2. Registro de explicações.
-3. Registro de destaques.
-4. Registro de trabalhos.
-5. Registro de atividades.
-6. Finalização da aula.
-7. Geração do resumo pelo Gemini.
-8. Salvamento do TXT.
-9. Geração do PDF.
+Para validar o fluxo web: iniciar uma aula, autorizar o microfone, falar, acompanhar parciais e definitivos, testar modos, finalizar e verificar os arquivos e o recebimento do PDF. Repetir no hardware final e em redes distintas quando o túnel estiver operacional.
 
-**Atenção:** testes completos podem consumir tokens da API do Gemini e, caso o envio esteja ativado, encaminhar e-mails reais.
+## Armazenamento e privacidade
 
-### Resultado obtido
+Transcrições em JSON e documentos TXT/PDF são preservados localmente. O progresso da aula utiliza escrita em arquivo temporário seguida de substituição do arquivo definitivo, reduzindo o risco de gravações incompletas. Se a geração do resumo ou o envio falhar, os registros previamente salvos podem ser recuperados; reenvio automático ainda está planejado.
 
-O sistema já conseguiu executar o processamento de uma aula simulada e gerar os documentos correspondentes.
+A captura de falas, nomes e e-mails exige cuidados de privacidade e proteção de dados, incluindo avaliação das obrigações aplicáveis da LGPD. Obtenha as autorizações necessárias, informe sobre processamento externo pelo Gemini, limite acessos e retenção e utilize dados somente para a finalidade prevista. O reconhecimento Vosk é local, mas o sistema completo não é integralmente offline.
 
-Exemplo de organização do resumo:
-
-```text
-Resumo da Aula
-
-Aula: Programação Orientada a Objetos
-Professor: Tiago
-
-Visão Geral
-Conceitos de classes, objetos, atributos e métodos.
-
-Destaques da aula
-- Herança e reutilização de código.
-
-Trabalhos
-- Enunciado do trabalho.
-- Requisitos apresentados.
-- Orientações de como começar.
-
-Atividades
-- Enunciado da atividade.
-- Orientações de como começar.
-```
-
-O conteúdo acima é ilustrativo. Os documentos reais dependem das informações registradas e do processamento realizado pelo modelo.
-
----
-
-## 💾 Armazenamento local
-
-O sistema utiliza armazenamento local para preservar os documentos produzidos durante as aulas.
-
-### Arquivos armazenados
-
-| Diretório | Conteúdo |
-|---|---|
-| `arquivos/transcricoes/` | Transcrições em JSON |
-| `arquivos/resumo/` | Resumos em TXT |
-| `arquivos/resumo_pdf/` | Documentos PDF |
-| `arquivos/contexto_para_Ia/` | Instruções utilizadas pelo Gemini |
-| `arquivos/dicionario/` | Vocabulário de apoio |
-
-### Preservação dos arquivos
-
-O registro da aula é salvo antes da geração do resumo.
-
-Dessa forma, se ocorrer uma falha na comunicação com o Gemini ou na geração dos documentos, a transcrição poderá continuar disponível localmente.
-
-Os arquivos TXT e PDF também permanecem armazenados caso o envio por e-mail falhe.
-
-A implementação de mecanismos automáticos de recuperação e reenvio está prevista para etapas futuras.
-
----
-
-## ♿ Acessibilidade
-
-A acessibilidade é o principal objetivo do projeto.
-
-As legendas em tempo real buscam oferecer uma alternativa visual para acompanhar as explicações do professor.
-
-Os resumos permitem revisar posteriormente os conteúdos apresentados.
-
-### Benefícios esperados
-
-- Ampliação do acesso às explicações orais.
-- Apoio a estudantes com deficiência auditiva.
-- Disponibilização de materiais escritos.
-- Redução da dependência de anotações manuais.
-- Identificação de informações importantes.
-- Organização de atividades e trabalhos.
-- Possibilidade de revisão posterior.
-- Maior autonomia no acompanhamento dos conteúdos.
-
-O sistema foi pensado como uma ferramenta complementar de acessibilidade e não como substituto universal de outros recursos necessários aos estudantes.
-
----
-
-## 🔒 Privacidade e proteção de dados
-
-O projeto poderá processar informações produzidas durante atividades educacionais, incluindo falas, nomes e endereços de e-mail.
-
-Por isso, devem ser observados cuidados relacionados à **Lei Geral de Proteção de Dados Pessoais (LGPD)**.
-
-Entre as medidas importantes estão:
-
-- Obter as autorizações necessárias para captação de áudio.
-- Restringir o acesso às transcrições e documentos.
-- Proteger as credenciais de serviços externos.
-- Evitar a publicação de informações pessoais.
-- Definir critérios de armazenamento e exclusão.
-- Informar sobre o processamento de transcrições por serviços externos.
-- Utilizar os dados apenas para as finalidades previstas.
-
-### Arquivos que não devem ser publicados
+Sugestão de regras de exclusão do versionamento:
 
 ```gitignore
 .env
+.env.*
+!.example.env
+!.env.example
 .venv/
+.venv-tvbox/
 __pycache__/
 *.pyc
-
+*.key
+*.pem
+modelos/
+robo/modelos/
 arquivos/emails/
 arquivos/transcricoes/
 arquivos/resumo/
 arquivos/resumo_pdf/
 ```
 
-O `.gitignore` impede o rastreamento de novos arquivos correspondentes às regras, mas não remove automaticamente arquivos que já foram adicionados ao histórico do Git.
+Exclua também configurações PHP privadas no repositório correspondente. O `.gitignore` não remove arquivos já rastreados ou credenciais do histórico: revogue e substitua qualquer segredo exposto. Não publique transcrições, PDFs de aulas reais ou listas de destinatários.
+
+## Roadmap
+
+- [x] Comandos textuais, modos e transcrição estruturada.
+- [x] Resumos Gemini e geração de TXT/PDF.
+- [x] Captura web e integração Vosk/WebSocket.
+- [x] CRUD remoto PHP/MySQL e teste de integração SMTP.
+- [x] Criação do script de inicialização.
+- [ ] Validar fluidez e precisão das legendas, inclusive em outros idiomas.
+- [ ] Consolidar legendas e revisar textos com IA de forma assíncrona.
+- [ ] Finalizar e validar interface do aluno.
+- [ ] Validar execução em TV Box e acesso externo via Cloudflare.
+- [ ] Proteger API, painel, WebSocket e documentos; testar autorização.
+- [ ] Implementar recuperação e reenvio automático de documentos pendentes.
+- [ ] Avaliar acessibilidade com usuários e otimizar o processamento.
+
+## Contexto acadêmico e autores
+
+| Informação | Descrição |
+|---|---|
+| Instituição | Instituto Federal do Paraná (IFPR) |
+| Curso | Análise e Desenvolvimento de Sistemas (ADS) |
+| Disciplina | Interação Humano-Computador (IHC) |
+| Área | Acessibilidade e tecnologia educacional |
+| Desenvolvedores | Tiago Siqueira e Breno |
+
+**GitHub:** [tigas2909](https://github.com/tigas2909) · **Repositório:** [TRABALHO_IHC_1](https://github.com/tigas2909/TRABALHO_IHC_1)
 
 ---
 
-## 📌 Status do desenvolvimento
-
-🚧 **Projeto em desenvolvimento.**
-
-O desenvolvimento está sendo realizado por módulos, permitindo validar cada componente antes da integração final.
-
-### Etapas concluídas
-
-- [x] Definição da proposta.
-- [x] Planejamento da arquitetura inicial.
-- [x] Estruturação dos módulos.
-- [x] Implementação da identificação de comandos por texto.
-- [x] Gerenciamento dos modos da aula.
-- [x] Registro de transcrições em JSON.
-- [x] Integração com a API do Google Gemini.
-- [x] Geração automática dos resumos.
-- [x] Salvamento dos arquivos TXT.
-- [x] Geração de PDFs com ReportLab.
-- [x] Formatação básica dos PDFs.
-- [x] Implementação das funções de envio por e-mail.
-- [x] Armazenamento local das transcrições e dos documentos.
-
-### Em desenvolvimento
-
-- [ ] Validação completa do envio automático de e-mails.
-- [ ] Integração do reconhecimento contínuo de voz.
-- [ ] Comunicação em tempo real com WebSocket.
-- [ ] Exibição das legendas na interface web.
-- [ ] Revisão periódica das legendas com inteligência artificial.
-- [ ] Otimização do processamento para dispositivos de baixo consumo.
-- [ ] Testes de integração em ambiente real.
-- [ ] Validação completa da solução.
-
----
-
-## 🔮 Melhorias futuras
-
-Entre as possibilidades de evolução estão:
-
-- Implementação de uma fila de documentos pendentes.
-- Reenvio automático de arquivos após falhas de conexão.
-- Interface para consulta de aulas anteriores.
-- Pesquisa em transcrições.
-- Gerenciamento de arquivos e documentos.
-- Melhorias no reconhecimento de termos técnicos.
-- Otimização para TV Box e dispositivos de baixo consumo.
-- Melhorias na apresentação visual das legendas.
-- Ampliação dos recursos de acessibilidade.
-
-Essas funcionalidades poderão ser incorporadas conforme a evolução do projeto.
-
----
-
-## 🏫 Contexto acadêmico
-
-**Instituição:** Instituto Federal do Paraná (IFPR)
-
-**Curso:** Análise e Desenvolvimento de Sistemas (ADS)
-
-**Disciplina:** Interação Humano-Computador (IHC)
-
-**Área:** Acessibilidade e tecnologia educacional
-
-**Tipo:** Projeto acadêmico
-
----
-
-## 👨‍💻 Desenvolvimento
-
-**Desenvolvedores:** Tiago Siqueira e Breno
-
-**GitHub:** [tigas2909](https://github.com/tigas2909)
-
-**Repositório:** [TRABALHO_IHC_1](https://github.com/tigas2909/TRABALHO_IHC_1)
-
----
-
-## 📄 Considerações finais
-
-O projeto demonstra como diferentes tecnologias podem ser integradas para desenvolver soluções voltadas à acessibilidade educacional.
-
-A combinação de reconhecimento de fala, processamento de informações, inteligência artificial, geração de documentos e comunicação em tempo real busca facilitar o acompanhamento das aulas e ampliar o acesso ao conhecimento.
-
-O objetivo final é disponibilizar uma ferramenta funcional, acessível e capaz de preservar os conteúdos apresentados durante as atividades educacionais.
+<div align="center">
 
 **A tecnologia deve ampliar o acesso ao conhecimento.**
+
+</div>
