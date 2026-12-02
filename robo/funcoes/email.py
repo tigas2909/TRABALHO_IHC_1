@@ -6,15 +6,37 @@ from ..config.config import (
     RESUMO_PDF,
     RESUMO,
     TRANSCRICOES,
-    EMAILS_ENVIAR,
     REMETENTE,
-    SENHA
+    SENHA,
+    URL_API_EMAILS
 )
+import requests
 
 caminho_resumo_pdf = RESUMO_PDF
 caminho_resumo = RESUMO
 caminho_transcricoes = TRANSCRICOES
-caminho_emails = EMAILS_ENVIAR
+
+def obter_emails():
+    try:
+        resposta = requests.get(URL_API_EMAILS, timeout=10)
+        resposta.raise_for_status()
+
+        emails = resposta.json()
+
+        if not isinstance(emails, list):
+            print("[ERRO] Resposta inválida da API.")
+            return []
+
+        return [
+            email.strip()
+            for email in emails
+            if isinstance(email, str) and email.strip()
+        ]
+
+    except (requests.RequestException, ValueError) as erro:
+        print(f"[ERRO] Falha ao consultar API de e-mails: {erro}")
+        return []
+
 
 
 def enviar_email(destinatario, arquivo, tipo_arquivo, assunto):
@@ -81,33 +103,24 @@ def chamar_funcao(email, nome_arquivo, tipo_envio, assunto):
     # Enviar para todos os alunos
     if email is None:
 
-        if not caminho_emails.is_file():
-            print(f"[ERRO] Lista de e-mails não encontrada: {caminho_emails}")
+        destinatarios = obter_emails()
+
+        if not destinatarios:
+            print("[ERRO] Nenhum destinatário disponível.")
             return False
 
         resultados = []
 
-        with caminho_emails.open("r", encoding="utf-8") as arquivo:
+        for destinatario in destinatarios:
 
-            for destinatario in arquivo:
+            resposta = enviar_email(
+                destinatario,
+                nome_arquivo,
+                tipo_envio,
+                assunto
+            )
 
-                destinatario = destinatario.strip()
-
-                if not destinatario:
-                    continue
-
-                resposta = enviar_email(
-                    destinatario,
-                    nome_arquivo,
-                    tipo_envio,
-                    assunto
-                )
-
-                resultados.append(resposta)
-
-        if not resultados:
-            print("[ERRO] Nenhum destinatário encontrado.")
-            return False
+            resultados.append(resposta)
 
         enviados = resultados.count(True)
         total = len(resultados)
@@ -117,15 +130,12 @@ def chamar_funcao(email, nome_arquivo, tipo_envio, assunto):
         return all(resultados)
 
     # Enviar para um aluno específico
-    else:
-
-        return enviar_email(
-            email,
-            nome_arquivo,
-            tipo_envio,
-            assunto
-        )
-
+    return enviar_email(
+        email,
+        nome_arquivo,
+        tipo_envio,
+        assunto
+    )
 
 def enviar_resumo_pdf(nome_arquivo, data, email=None):
 

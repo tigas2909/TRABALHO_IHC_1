@@ -26,4 +26,4 @@ TRANSCRICOES = ARQUIVOS / "transcricoes"
 # Arquivos importantes
 RESUMO_IA = CONTEXTO_IA / "resumo.txt"
 CORRETOR_IA = CONTEXTO_IA / "corretor.txt"
-EMAILS_ENVIAR = EMAILS / "emails.txt"
+URL_API_EMAILS = "https://app-8f0f41.subhub.tr/indexs.php"

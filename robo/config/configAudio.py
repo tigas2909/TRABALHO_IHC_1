@@ -11,9 +11,9 @@ load_dotenv(RAIZ / ".env")
 DIRETORIO_MODELOS = RAIZ/'modelos'
 
 MODELOS_VOSK = {
-    "pt": DIRETORIO_MODELOS / "vosk-model-small-pt-0.3",
-    "en": DIRETORIO_MODELOS / "vosk-model-small-en-us-0.15",
-    "es": DIRETORIO_MODELOS / "vosk-model-small-es-0.42"
+    "pt": DIRETORIO_MODELOS / "vosk-model-pt-fb-v0.1.1-20220516_2113",
+    "en": DIRETORIO_MODELOS / "vosk-model-en-us-0.42-gigaspeech",
+    "es": DIRETORIO_MODELOS / "vosk-model-es-0.42"
 }
 
 IDIOMA_PADRAO = 'pt'

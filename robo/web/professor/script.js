@@ -1,4 +1,4 @@
-import { iniciarCaptura, finalizarCaptura } from './audio.js?v=fix3';
+import { iniciarCaptura, finalizarCaptura } from './audio.js?v=fix4';
 const $ = id => document.getElementById(id);
 let ativa = false, ocupado = false, modo = 'inativo', aulaId = null;
 const vistos = new Set();

@@ -67,19 +67,39 @@ async def rota_modo(dados: Modo):
 
 @router.post("/aula/audio")
 async def rota_audio(request: Request):
+    pcm = await request.body()
+
+    if not pcm or len(pcm) > 128000 or len(pcm) % 2:
+        raise HTTPException(400, "PCM inválido")
+
     async with lock:
         exigir_aula()
-        pcm = await request.body()
-        if not pcm or len(pcm) > 128000 or len(pcm)%2:
-            raise HTTPException(400, "PCM inválido")
+
         try:
-            texto, parcial = await run_in_threadpool(reconhecer_pcm, pcm)
+            texto, parcial = await run_in_threadpool(
+                reconhecer_pcm, pcm
+            )
+
         except Exception as erro:
-            raise HTTPException(503, f"Vosk indisponível: {erro}") from erro
-        print(f"[VOSK] definitivo={texto!r} parcial={parcial!r}", flush=True)
-        await legenda(texto)
-        await publicar({"tipo":"parcial", "texto":parcial})
-        return {"texto":texto, "parcial":parcial}
+            raise HTTPException(
+                503, f"Vosk indisponível: {erro}"
+            ) from erro
+
+        if parcial:
+            await publicar({
+                "tipo": "parcial",
+                "texto": parcial
+            })
+
+        if texto:
+            print(f"[DEFINITIVO] {texto}", flush=True)
+
+            await legenda(texto)
+
+        return {
+            "texto": texto,
+            "parcial": parcial
+        }
 
 @router.post("/aula/finalizar")
 async def rota_finalizar_aula():
